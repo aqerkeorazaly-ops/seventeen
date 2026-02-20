@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Glassmorphism Interface</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0f172a;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0, transparent 50%), 
+        radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.15) 0, transparent 50%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+
+nav {
+    margin-top: 40px;
+    position: sticky;
+    top: 20px;
+    z-index: 100;
+}
+
+#menu {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#menu li {
+    padding: 12px 25px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#menu li:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+#menu li.active {
+    background: #fff;
+    color: #0f172a;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+main {
+    width: 90%;
+    max-width: 600px;
+    margin-top: 80px;
+}
+
+.section {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+
+.section.active-section {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 60px 40px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.card h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+}
+
+.card p {
+    font-size: 18px;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <ul id="menu">
+        <li data-page="home" class="active">Home</li>
+        <li data-page="portfolio">Portfolio</li>
+        <li data-page="blog">Blog</li>
+        <li data-page="contact">Contact</li>
+    </ul>
+</nav>
+
+<main>
+    <section data-content="home" class="section active-section">
+        <div class="card">
+            <h2>Welcome Home</h2>
+            <p>Experience the next generation of web design with glassmorphism and smooth transitions.</p>
+        </div>
+    </section>
+
+    <section data-content="portfolio" class="section">
+        <div class="card">
+            <h2>Our Projects</h2>
+            <p>A collection of minimal and functional digital experiences crafted with passion.</p>
+        </div>
+    </section>
+
+    <section data-content="blog" class="section">
+        <div class="card">
+            <h2>Journal</h2>
+            <p>Thoughts on design, code, and the future of the decentralized web.</p>
+        </div>
+    </section>
+
+    <section data-content="contact" class="section">
+        <div class="card">
+            <h2>Say Hello</h2>
+            <p>Ready to start a project? Reach out and let's build something amazing together.</p>
+        </div>
+    </section>
+</main>
+
+<script>
+
+const menu = document.getElementById("menu");
+const sections = document.querySelectorAll(".section");
+
+menu.addEventListener("click", function(event){
+    if(event.target.tagName === "LI"){
+        document.querySelectorAll("#menu li").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        event.target.classList.add("active");
+
+        const pageName = event.target.dataset.page;
+
+     
+        sections.forEach(section => {
+            section.classList.remove("active-section");
+
+            if(section.dataset.content === pageName){
+                setTimeout(() => {
+                    section.classList.add("active-section");
+                }, 10);
+            }
+        });
+    }
+});
+</script>
+
+</body>
+</html>

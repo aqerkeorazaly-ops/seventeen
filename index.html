@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* :root { 
+            --bg-soft: #f0f7f7;
+            --bg-card: #ffffff;
+            --text-dark: #2c4447;
+            --accent-mint: #79c8c7; 
+            --accent-coral: #f9a1a1;
+            --border-light: #e2eeee;
+        }
+
+        body {
+            margin: 0;
+            padding: 60px 10%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-soft);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        h2 {
+            font-size: 42px;
+            font-weight: 300;
+            color: var(--text-dark);
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        #todoForm {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            max-width: 550px;
+            margin-bottom: 40px;
+            background: var(--bg-card);
+            padding: 10px;
+            border-radius: 40px;
+            box-shadow: 0 10px 25px rgba(121, 200, 199, 0.15);
+        }
+
+        #taskInput {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 10px 25px;
+            font-size: 16px;
+            color: var(--text-dark);
+        }
+
+        #taskInput:focus {
+            outline: none;
+        }
+
+        #taskInput::placeholder {
+            color: #b0c4c5;
+        }
+
+        #todoForm button {
+            background-color: var(--accent-mint);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #todoForm button:hover {
+            background-color: #6bb3b2;
+            box-shadow: 0 4px 12px rgba(107, 179, 178, 0.3);
+        }
+
+        #list {
+            list-style: none;
+            padding: 0;
+            width: 100%;
+            max-width: 550px;
+        }
+
+        li {
+            background-color: var(--bg-card);
+            margin-bottom: 12px;
+            padding: 18px 25px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-light);
+            animation: slideUp 0.4s ease-out;
+            transition: transform 0.2s;
+        }
+
+        li:hover {
+            transform: scale(1.01);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delete {
+            background-color: transparent;
+            border: none;
+            color: var(--accent-coral);
+            padding: 8px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .delete:hover {
+            background-color: #fff0f0;
+            color: #f67e7e;
+        }
+
+      
+        .completed {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+        
+        .modal {
+display: none;
+position: fixed;
+inset: 0;
+background: Orgba (0,0,0,0.5);
+}
+.modal.show {
+display: flex;
+justify-content: center; align-items: center;
+}
+.modal-content {
+background: white;
+padding: 20px;
+}
+
+
+body-no-scroll {
+overflow: hidden;
+}
+.modal { display: none;
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.5);
+justify-content: center; align-items: center;
+}
+
+.modal.show { display: flex;
+}
+.delete:hover {
+background: white;
+padding: 20px;
+position: relative;
+width: 300px;
+}
+.close {
+position: absolute;
+right: 10px;
+top: 10px;
+cursor: pointer;
+}
+*/
+:root {
+            --bg-color: #e0e5ec;
+            --text-color: #44476a;
+            --shadow-light: #ffffff;
+            --shadow-dark: #6d5dfc;
+            --accent: #6d5dfc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+       
+        nav {
+            margin-top: 40px;
+            padding: 10px;
+            background: var(--bg-color);
+            border-radius: 20px;
+            box-shadow: 9px 9px 16px var(--shadow-dark), 
+                        -9px -9px 16px var(--shadow-light);
+        }
+
+        #menu {
+            display: flex;
+            gap: 10px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #menu li {
+            padding: 12px 25px;
+            cursor: pointer;
+            border-radius: 15px;
+            font-weight: 600;
+          
+            color: var(--text-color);
+        }
+
+       
+        #menu li.active {
+            box-shadow: inset 6px 6px 10px var(--shadow-dark), 
+                        inset -6px -6px 10px var(--shadow-light);
+            color: var(--accent);
+        }
+
+        #menu li:hover:not(.active) {
+            transform: scale(1.05);
+        }
+
+        main {
+            margin-top: 50px;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .page {
+            display: none;
+            padding: 40px;
+            background: var(--bg-color);
+            border-radius: 30px;
+            box-shadow: 20px 20px 60px var(--shadow-dark), 
+                        -20px -20px 60px var(--shadow-light);
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(100px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { 
+        font-size: 2rem; 
+        margin-bottom: 15px; }
+
+        p { 
+        line-height: 1.6; 
+        opacity: 0.9; }
+
+        body { font-family: Arial; padding: 20px; } 
+        input { padding: 8px; }
+button {padding: 8px 12px; cursor: pointer; } 
+li { margin: 6px 0; }
+
+  body { font-family: Arial; padding: 20px; }
+        input { padding: 8px; }
+        button { padding: 6px 10px; cursor: pointer; margin-left: 5px; }
+        li { margin: 6px 0; }
+
+
+
+
+
+
+
+body {
+     font-family: Arial; 
+     padding: 20px; 
+    } 
+    
+    input { 
+        padding: 8px; 
+        width: 160px;
+     }
+button {
+    padding: 6px 10px; 
+    cursor: pointer;
+     margin-left: 5px; } 
+     
+     li { margin: 6px 0; }
+
+.row { 
+    margin-bottom: 10px; } 
+    </style>
+</head>
+<body>
+<!-- <div id="box">
+<button id="btn1">Button 1</button>
+<button id="btn2">Button 2</button>
+</div>
+<script>
+const btn1 = document.getElementById ("btn1");
+const btn2 = document.getElementById("btn2");
+btn1.addEventListener("click", function() {
+btn1.textContent = "Clicked 1";
+}) ;
+btn2.addEventListener("click", function() {
+btn2.textContent = "Clicked 2";
+}) ;
+</script> -->
+
+<!-- <div id="box">
+<button>Button 1</button>
+<button>Button 2</button>
+</div>
+<script>
+const box = document.getElementById("box");
+box.addEventListener("click", function (event) {
+console.log ("event:", event);
+console.log ("event. target:", event.target);
+});
+</script>-->
+
+<!-- <div id="cards">
+<div class="card">Card 1</div>
+<div class="card">Card 2</div> 
+<div class="card">Card 3</div>
+<script>
+const cards = document.getElementById("cards");
+cards.addEventListener("click", function (event) {
+if (event.target.classList.contains("card")) {
+event.target.style.background = "lightblue";
+}
+}) ;
+</script>-->
+
+<!-- <ul id="list">
+<li>Task 1 <button>Delete</button></li>
+<li>Task 2 <button>Delete</button></li>
+</ul>
+<script>
+const List = document.getElementById("list");
+list.addEventListener("click", function (event) {
+if (event.target.tagName === "BUTTON") {
+event. target.parentElement.remove();
+}
+});
+</script>-->
+
+<!-- <button data-number="5">Click me</button> 
+<script>
+const button = document.querySelector("button");
+button.addEventListener("click", function(event){ 
+console.log(event.target.dataset.number);
+});
+</script>
+ -->
+
+<!-- <div id="colors">
+    <button data-color="red">Red</button>
+    <button data-color="blue">Blue</button>
+    <button data-color="green">Green</button>
+</div>
+<script>
+const colors = document.getElementById("colors");
+colors.addEventListener("click", function(event) {
+    if (event.target.tagName !== "BUTTON") return;
+    const color = event.target.dataset.color;
+    document.body.style.background = color;
+});
+</script>-->
+
+
+
+<!-- <table id="table"> 
+<tr><td>Student 1</td></tr>
+<tr><td>Student 2</td></tr>
+<tr><td>Student 3</td></tr>
+</table>
+<script>
+const table = document.getElementById("table");
+table.addEventListener("click", function (event) {
+if (event.target.tagName === "TD" ) {
+event.target.parentElement.style.background = "yellow";
+}
+}) ;
+</script>-->
+
+<!-- <div id="box"> 
+<button data-number="1">1</button>
+<button data-number="2">2</button> <button data-number="3">3</button>
+</div>
+<p id="result"></p>
+<script>
+const box=document.getElementById('box');
+const result=document.getElementById('result')
+let total=0;
+box.addEventListener('click', function(event){
+    if (event.target.tagName!=='BUTTON')return;
+    const number=+event.target.dataset.number;
+    total+=number
+    result.textContent=total
+});
+</script>-->
+
+
+<!-- <h2>ToDo List</h2> 
+<input type="text" id="taskInput" placeholder="Enter task">
+<button id="addBtn">Add</button>
+<ul id="list"></ul>
+<script>
+    const input = document.getElementById("taskInput");
+const addBtn = document.getElementById ("addBtn" ) ;
+const list = document.getElementById("list");
+addBtn.addEventListener("click", function() {
+if (input.value === "") return;
+const li = document. createElement ("li");
+li. textContent = input.value;
+list.appendChild (li);
+input.value = "";
+}) ;
+</script>-->
+
+<!-- <h2>ToDo List</h2> 
+<form id="todoForm">
+<input type="text" id="taskInput" placeholder="Enter task">
+<button>Add</button>
+</form>
+<ul id="list"></ul>
+<script>
+    const form = document.getElementById("todoForm");
+const input = document.getElementById("taskInput");
+const list = document.getElementById("list");
+form.addEventListener("submit", function(event) {
+event.preventDefault();
+if (input.value === "") return;
+const li = document.createElement ("li");
+
+li.textContent = input.value;
+
+const btn = document.createElement ("button");
+btn.textContent = " Delete";
+btn.classList. add ("delete");
+li.appendChild(btn);
+list.appendChild(li);
+input.value = "";
+});
+list.addEventListener("click", function(event) {
+if (event. target.classList.contains("delete")) {
+event. target.parentElement. remove();
+}
+});
+</script>-->
+
+
+<!-- <button id="openBtn">Open Modal</button> 
+<div id="modal" class="modal"> 
+<div class="modal-content">
+<p>Hello World</p>
+<button id="closeBtn">Close</button>
+<script>
+    const openBtn = document.getElementById ("openBtn");
+const closeBtn = document.getElementById ("closeBtn");
+const modal = document.getElementById ("modal");
+openBtn.addEventListener("click", function() {
+modal.classList.add ("show");
+});
+closeBtn.addEventListener("click", function() {
+modal. classList. remove ("show");
+});
+</script>
+</div>
+</div>-->
+
+<!-- <button id="openBtn">Open Modal</button>
+<div id="modal" class="modal"> <div class="modal-content">
+<button class="close">&times;</button> <h2>Modal Title</h2>
+<p>This is a real modal window.</p>
+<script>
+    const openBtn = document.getElementById ("openBtn");
+const modal = document.getElementById ("modal");
+const closeBtn = document. querySelector(".close");
+
+function openModal() {
+modal.classList.add ("show");
+document.body-classList.add ("no-scroll");
+}
+function closeModal() {
+modal. classList. remove("show");
+document.body.classList.remove("no-scroll");
+}
+openBtn-addEventListener("click", openModal);
+closeBtn.addEventListener("click", closeModal);
+modal, addEventListener ("click", function (event) {
+if (event. target === modal) {
+closeModal();
+}
+});
+
+document.addEventListener ("keydown", function (event) {
+if (event. key === "Escape") {
+closeModal();
+}
+});
+</script>
+</div>
+</div>-->
+<!-- <nav>
+        <ul id="menu">
+            <li data-page="home" class="active">Home</li>
+            <li data-page="about">About</li>
+            <li data-page="services">Services</li>
+            <li data-page="contact">Contact</li>
+        </ul>
+    </nav>
+
+    <main>
+        <section data-content="home" class="page active-page">
+            <h2>Welcome</h2>
+            <p>Welcome to our website.</p>
+        </section>
+
+        <section data-content="about" class="page">
+            <h2>About Us</h2>
+            <p>We are a digital company.</p>
+        </section>
+
+        <section data-content="services" class="page">
+            <h2>Services</h2>
+            <p>We build websites and apps.</p>
+        </section>
+
+        <section data-content="contact" class="page">
+            <h2>Contact</h2>
+            <p>Email us at <br> <span style="color: var(--accent-color)">info@mail.com</span></p>
+        </section>
+    </main>
+
+   <script>
+        const menu = document.getElementById("menu");
+        const pages = document.querySelectorAll(".page");
+
+        menu.addEventListener("click", (e) => {
+            if (e.target.tagName === "LI") {
+                document.querySelectorAll("#menu li").forEach(li => li.classList.remove("active"));
+                e.target.classList.add("active");
+
+                const target = e.target.dataset.page;
+                pages.forEach(page => {
+                    page.classList.remove("active-page");
+                    if (page.dataset.content === target) page.classList.add("active-page");
+                });
+            }
+        });
+    </script>
+
+
+<h2>Students</h2>
+<input id="nameInput" placeholder="Name">
+<button id="addBtn">Add</button>
+<ul id="list"></ul>
+<script>
+let students = [];
+const list = document. querySelector("#list");
+const nameInput = document. querySelector ("#nameInput");
+const addBtn = document. querySelector ("#addBtn" ) ;
+function render() {
+list.innerHTML = "";
+students.forEach (function (name, index) {
+list.innerHTML +=`
+<li>
+${name}
+<button onclick="deleteStudent (${index})">Delete</button>
+`
+});
+}
+function deleteStudent(index) {
+students.splice(index,1);
+render();
+}
+addBtn.addEventListener("click", function() {
+const value = nameInput.value.trim();
+if (!value) return;
+students.push(value);
+nameInput.value = "";
+render ();
+}) ;
+</script>
+
+<h2>Save your name</h2>
+
+<input id="input" placeholder="Your name">
+<button id="saveBtn">Save</button>
+
+<script>
+const input = document.querySelector("#input");
+const saveBtn = document.querySelector("#saveBtn");
+
+saveBtn.addEventListener("click", function() {
+  localStorage.setItem("username", input.value);
+});
+</script> -->
+
+<!-- <h2>Students</h2> 
+    <input id="input" placeholder="Enter name">
+    <button id="addBtn">Add</button>
+    <ul id="list"></ul>
+
+    <script>
+        let names = JSON.parse(localStorage.getItem("names")) || [];
+
+        const input = document.querySelector("#input");
+        const addBtn = document.querySelector("#addBtn");
+        const list = document.querySelector("#list");
+        function render() {
+            list.innerHTML = "";
+            names.forEach(function (name) {
+                list.innerHTML += `<li>${name}</li>`;
+            });
+        }
+
+        function saveToStorage() {
+            localStorage.setItem("names", JSON.stringify(names));
+        }
+        addBtn.addEventListener("click", function() {
+            const value = input.value.trim();
+            if (!value) return;
+
+            names.push(value); 
+            saveToStorage();
+            render();
+            input.value = "";
+        });
+        render();
+    </script>-->
+
+ <!-- <h2>Students</h2> 
+
+    <input id="input" placeholder="Enter name">
+    <button id="addBtn">Add</button>
+
+    <ul id="list"></ul>
+
+    <script>
+        let names = [];
+
+        const input = document.querySelector("#input");
+        const addBtn = document.querySelector("#addBtn");
+        const list = document.querySelector("#list");
+
+        function render() {
+            list.innerHTML = "";
+
+            names.forEach(function(name, index) {
+                const li = document.createElement("li");
+                li.textContent = name;
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+
+                deleteBtn.addEventListener("click", function() {
+                    deleteName(index);
+                });
+
+                li.appendChild(deleteBtn);
+                list.appendChild(li);
+            });
+        }
+
+        function saveToStorage() {
+            localStorage.setItem("names", JSON.stringify(names));
+        }
+
+        function addName() {
+            const value = input.value.trim();
+            if (!value) return;
+
+            names.push(value);
+            saveToStorage();
+            render();
+
+            input.value = "";
+        }
+
+        function deleteName(index) {
+            names.splice(index, 1);
+            saveToStorage();
+            render();
+        }
+
+        addBtn.addEventListener("click", addName);
+
+        input.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                addName();
+            }
+        });
+
+        if (localStorage.getItem("names")) {
+            names = JSON.parse(localStorage.getItem("names")); 
+        }
+
+        render();
+    </script>-->
+
+<body>
+<h2>Students (objects)</h2>
+<div class="row">
+<input id="nameInput" placeholder="Name">
+<input id="ageInput" type="number" placeholder="Age" min="1" max="99">
+<button id="addBtn">Add</button>
+</div>
+<ul id="list"></ul>
+<script>
+let students = [];
+const nameInput = document.querySelector ("#nameInput");
+const ageInput = document.querySelector ("#ageInput");
+const addBtn = document.querySelector ("#addBtn");
+const list = document.querySelector ("#list");
+function save() {
+localStorage.setItem("students", JSON.stringify(students));
+}
+function load() {
+const data = localStorage-getItem ("students");
+if (data) students = JSON. parse (data);
+}
+function render () {
+list.innerHTML = "";
+students.forEach ( (student, index) => {
+const li = document.createElement ("li");
+li.textContent = `${student. name} - ${student.age}`;
+const delBtn = document.createElement("button" );
+deBtn.textContent = "Delete";
+deBtn.addEventListener("click", () => {
+students.splice(index, 1);
+save () ;
+render ();
+});
+li.appendChild(delBtn);
+list.appendChild(li);
+});
+}
+
+function addStudent () {
+const name = nameInput.value.trim();
+const age = Number(ageInput.value) ;
+if (!name) return;
+if (!age || age < 1) return;
+students.push({name: name, age: age });
+save();
+render ();
+nameInput.value = "";
+ageInput.value = "";
+nameInput.focus();
+}
+addBtn.addEventListener("click", addStudent);
+nameInput.addEventListener ("keydown", (e) => {
+if (e.key === "Enter") addStudent();
+}) ;
+ageInput.addEventListener("keydown", (e) => {
+if (e.key === "Enter") addStudent();
+}) ;
+load ();
+render();
+</script>

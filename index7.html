@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Students Hub | Premium UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0f1a;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --primary: #818cf8;
+            --accent: #2dd4bf;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(45, 59, 212, 0.1) 0px, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #fff 30%, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+
+        .glass-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: center;
+        }
+
+        input, select {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            padding: 14px 18px;
+            border-radius: 14px;
+            color: white;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+        }
+
+        button#reset {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button#reset:hover {
+            background: #f87171;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(239, 68, 68, 0.2);
+        }
+
+       
+        .student-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .student-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 20px 28px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            animation: slideUp 0.5s ease backwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .student-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--primary);
+            transform: translateX(10px);
+        }
+
+        .student-info h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .student-info p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .student-info p::before {
+            content: '•';
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .tags {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tag {
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-city { background: rgba(45, 212, 191, 0.1); color: var(--accent); border: 1px solid rgba(45, 212, 191, 0.2); }
+        .tag-course { background: rgba(99, 102, 241, 0.1); color: var(--primary); border: 1px solid rgba(99, 102, 241, 0.2); }
+        .tag-age { background: rgba(255, 255, 255, 0.05); color: #e2e8f0; border: 1px solid var(--border); }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        @media (max-width: 768px) {
+            .controls-grid { grid-template-columns: 1fr; }
+            .student-card { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .tags { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <header>
+        <h2>Elite Students Hub</h2>
+        <p class="subtitle">Студенттер базасын басқару жүйесі</p>
+    </header>
+
+    <div class="glass-panel">
+        <div class="controls-grid">
+            <input id="search" type="text" placeholder="Есім немесе қала..." />
+            
+            <select id="cityFilter">
+                <option value="all">Барлық қалалар</option>
+                <option value="Алматы">Алматы</option>
+                <option value="Астана">Астана</option>
+                <option value="Шымкент">Шымкент</option>
+                <option value="Атырау">Атырау</option>
+                <option value="Қарағанды">Қарағанды</option>
+            </select>
+
+            <select id="sort">
+                <option value="none">Сұрыптау</option>
+                <option value="az">A → Z</option>
+                <option value="za">Z → A</option>
+                <option value="ageAsc">Жас (өсу)</option>
+                <option value="ageDesc">Жас (кему)</option>
+            </select>
+
+            <button id="reset">Reset</button>
+        </div>
+    </div>
+
+    <div id="list" class="student-list"></div>
+</div>
+
+<script>
+    const students = [
+        { name: "Асхат Ермеков", age: 19, course: 2, city: "Алматы", uni: "KBTU" },
+        { name: "Аружан Саят", age: 18, course: 1, city: "Астана", uni: "NU" },
+        { name: "Бекарыс Нұрлан", age: 20, course: 3, city: "Шымкент", uni: "Auezov" },
+        { name: "Диана Ким", age: 21, course: 4, city: "Алматы", uni: "KazNU" },
+        { name: "Ерасыл Мұрат", age: 19, course: 2, city: "Қарағанды", uni: "KSTU" },
+        { name: "Мәдина Оспанова", age: 18, course: 1, city: "Атырау", uni: "AIGU" },
+        { name: "Әлихан Төлеген", age: 22, course: 4, city: "Астана", uni: "ENU" },
+        { name: "Зарина Ахметова", age: 20, course: 3, city: "Алматы", uni: "SDU" },
+        { name: "Санжар Ибрагимов", age: 19, course: 2, city: "Шымкент", uni: "SKU" },
+        { name: "Индира Байбол", age: 18, course: 1, city: "Қарағанды", uni: "Bukitov" },
+        { name: "Бауыржан Сәрсен", age: 21, course: 3, city: "Атырау", uni: "Atyrau Uni" },
+        { name: "Томирис Серік", age: 20, course: 2, city: "Алматы", uni: "KIMEPI" },
+        { name: "Расул Марат", age: 19, course: 1, city: "Астана", uni: "Astana IT" },
+        { name: "Айша Керім", age: 22, course: 4, city: "Шымкент", uni: "Medical Uni" },
+        { name: "Дәурен Қанат", age: 20, course: 3, city: "Атырау", uni: "Oil & Gas" },
+        { name: "Камила Нұрлыбек", age: 18, course: 1, city: "Алматы", uni: "Satbayev" },
+        { name: "Мұхтар Әуез", age: 23, course: 4, city: "Қарағанды", uni: "KSTU" },
+        { name: "Жансая Болат", age: 19, course: 2, city: "Астана", uni: "ENU" },
+        { name: "Арман Иса", age: 21, course: 3, city: "Шымкент", uni: "MKTU" },
+        { name: "Гүлназ Исаева", age: 18, course: 1, city: "Алматы", uni: "Narxoz" },
+        { name: "Әділет Жұма", age: 20, course: 2, city: "Атырау", uni: "AIGU" },
+        { name: "Дамир Әли", age: 19, course: 1, city: "Қарағанды", uni: "Bukitov" },
+        { name: "Айым Досбол", age: 22, course: 4, city: "Астана", uni: "NU" },
+        { name: "Мирас Хасен", age: 20, course: 3, city: "Алматы", uni: "KazNU" },
+        { name: "Арай Жолдас", age: 18, course: 1, city: "Шымкент", uni: "Auezov" },
+        { name: "Бекзат Омар", age: 21, course: 3, city: "Астана", uni: "Astana IT" },
+        { name: "Диас Темір", age: 19, course: 2, city: "Қарағанды", uni: "KSTU" },
+        { name: "Сабина Хан", age: 20, course: 2, city: "Алматы", uni: "SDU" },
+        { name: "Нұрсұлтан Төре", age: 18, course: 1, city: "Атырау", uni: "Oil & Gas" },
+        { name: "Әмина Берік", age: 22, course: 4, city: "Шымкент", uni: "SKU" },
+        { name: "Мейіржан Сағын", age: 19, course: 2, city: "Алматы", uni: "KBTU" },
+        { name: "Аяулым Бақыт", age: 18, course: 1, city: "Астана", uni: "ENU" },
+        { name: "Рысбек Нұрлан", age: 20, course: 3, city: "Қарағанды", uni: "Bukitov" },
+        { name: "Зейнеп Ерлан", age: 21, course: 4, city: "Атырау", uni: "AIGU" },
+        { name: "Әли Арсен", age: 19, course: 2, city: "Шымкент", uni: "MKTU" },
+        { name: "Назерке Сабыр", age: 18, course: 1, city: "Алматы", uni: "Satbayev" },
+        { name: "Ілияс Хамит", age: 20, course: 3, city: "Астана", uni: "NU" },
+        { name: "Мерей Малик", age: 22, course: 4, city: "Қарағанды", uni: "KSTU" },
+        { name: "Жасұлан Әмір", age: 19, course: 1, city: "Атырау", uni: "Oil & Gas" },
+        { name: "Айдана Руслан", age: 20, course: 2, city: "Алматы", uni: "KazNU" },
+        { name: "Тимур Ли", age: 18, course: 1, city: "Шымкент", uni: "Auezov" },
+        { name: "Гауһар Сұлтан", age: 21, course: 3, city: "Астана", uni: "Astana IT" },
+        { name: "Мадияр Бедел", age: 19, course: 2, city: "Қарағанды", uni: "Bukitov" },
+        { name: "Еркежан Иман", age: 18, course: 1, city: "Атырау", uni: "AIGU" },
+        { name: "Олжас Болат", age: 22, course: 4, city: "Алматы", uni: "SDU" },
+        { name: "Ақбота Төлеу", age: 20, course: 3, city: "Шымкент", uni: "SKU" },
+        { name: "Рамазан Керім", age: 19, course: 2, city: "Астана", uni: "ENU" },
+        { name: "Аяна Сапар", age: 18, course: 1, city: "Қарағанды", uni: "KSTU" },
+        { name: "Елдос Қасым", age: 21, course: 3, city: "Алматы", uni: "KBTU" },
+        { name: "Нұрай Арман", age: 20, course: 2, city: "Атырау", uni: "Oil & Gas" }
+    ];
+
+    const listElement = document.querySelector("#list");
+    const searchInput = document.querySelector("#search");
+    const cityFilter = document.querySelector("#cityFilter");
+    const sortSelect = document.querySelector("#sort");
+    const resetBtn = document.querySelector("#reset");
+
+    function render(arr) {
+        listElement.innerHTML = "";
+        if (arr.length === 0) {
+            listElement.innerHTML = `<div style="text-align:center; padding: 50px; color: #64748b;">Мұндай дерек табылмады...</div>`;
+            return;
+        }
+
+        arr.forEach((s, index) => {
+            const card = document.createElement('div');
+            card.className = 'student-card';
+            card.style.animationDelay = `${index * 0.05}s`;
+            card.innerHTML = `
+                <div class="student-info">
+                    <h3>${s.name}</h3>
+                    <p>${s.uni}</p>
+                </div>
+                <div class="tags">
+                    <span class="tag tag-city">${s.city}</span>
+                    <span class="tag tag-course">${s.course} Курс</span>
+                    <span class="tag tag-age">${s.age} жас</span>
+                </div>
+            `;
+            listElement.appendChild(card);
+        });
+    }
+
+    function applyFilters() {
+        const searchText = searchInput.value.toLowerCase();
+        const cityValue = cityFilter.value;
+        const sortValue = sortSelect.value;
+
+        let filtered = students.filter(s => {
+            const matchesSearch = s.name.toLowerCase().includes(searchText) || 
+                                 s.city.toLowerCase().includes(searchText);
+            const matchesCity = cityValue === "all" || s.city === cityValue;
+            return matchesSearch && matchesCity;
+        });
+
+        if (sortValue === "az") filtered.sort((a, b) => a.name.localeCompare(b.name));
+        if (sortValue === "za") filtered.sort((a, b) => b.name.localeCompare(a.name));
+        if (sortValue === "ageAsc") filtered.sort((a, b) => a.age - b.age);
+        if (sortValue === "ageDesc") filtered.sort((a, b) => b.age - a.age);
+
+        render(filtered);
+    }
+
+    searchInput.addEventListener("input", applyFilters);
+    cityFilter.addEventListener("change", applyFilters);
+    sortSelect.addEventListener("change", applyFilters);
+
+    resetBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        cityFilter.value = "all";
+        sortSelect.value = "none";
+        render(students);
+    });
+
+    render(students);
+
+</script>
+</body>
+</html>

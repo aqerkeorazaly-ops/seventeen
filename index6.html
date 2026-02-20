@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minimal Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+ 
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+    margin: 0;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    -webkit-font-smoothing: antialiased;
+  }
+
+
+  #languageSwitcher {
+    margin-bottom: 40px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    padding: 5px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  #languageSwitcher button {
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    color: #86868b;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  #languageSwitcher button:hover {
+    color: #1d1d1f;
+  }
+
+
+  h1 {
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: -1.2px;
+    margin-bottom: 50px;
+    color: #1d1d1f;
+  }
+
+
+  .products {
+    display: flex;
+    gap: 24px;
+    max-width: 1000px;
+    width: 100%;
+    justify-content: center;
+  }
+
+
+  .card {
+    background: #ffffff;
+    width: 280px;
+    padding: 30px;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  }
+
+  .card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  }
+
+  .card h3 {
+    font-size: 22px;
+    margin: 0 0 10px 0;
+    font-weight: 600;
+  }
+
+  .card p {
+    font-size: 15px;
+    line-height: 1.4;
+    color: #86868b;
+    margin-bottom: 30px;
+  }
+
+  .addBtn {
+    background: #0071e3;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 980px; 
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background 0.3s;
+    width: fit-content;
+    align-self: flex-start;
+  }
+
+  .addBtn:hover {
+    background: #0077ed;
+  }
+
+ 
+  #cart {
+    margin-top: 80px;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  #cart h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #d2d2d7;
+  }
+
+  #cart ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  #cart li {
+    padding: 16px 0;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 17px;
+    display: flex;
+    justify-content: space-between;
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div id="languageSwitcher">
+  <button data-lang="en">English</button>
+  <button data-lang="ru">Русский</button>
+  <button data-lang="kz">Қазақша</button>
+</div>
+
+<h1 id="title">Store.</h1>
+
+<div class="products" id="productsContainer">
+  <div class="card">
+    <h3 class="product-name">iPhone</h3>
+    <p class="product-desc">Pro camera. Pro display. Pro performance.</p>
+    <button class="addBtn" data-name="iPhone">Buy</button>
+  </div>
+  <div class="card">
+    <h3 class="product-name">MacBook</h3>
+    <p class="product-desc">Supercharged by M3 chip for incredible speed.</p>
+    <button class="addBtn" data-name="MacBook">Buy</button>
+  </div>
+  <div class="card">
+    <h3 class="product-name">AirPods</h3>
+    <p class="product-desc">Magic like you've never heard it before.</p>
+    <button class="addBtn" data-name="AirPods">Buy</button>
+  </div>
+</div>
+
+<div id="cart">
+  <h2 id="cartTitle">Your bag.</h2>
+  <ul id="cartList"></ul>
+</div>
+
+<script>
+const productsContainer = document.getElementById('productsContainer');
+const cartList = document.getElementById('cartList');
+
+productsContainer.addEventListener('click', (e) => {
+  if (e.target.classList.contains('addBtn')) {
+    const li = document.createElement('li');
+    li.textContent = e.target.dataset.name;
+    cartList.appendChild(li);
+  }
+});
+
+
+const translations = {
+  en: { title: "Store.", cart: "Your bag.", btn: "Buy", names: ["iPhone", "MacBook", "AirPods"], descs: ["Pro camera. Pro display.", "Supercharged by M3 chip.", "Magic like never heard."] },
+  ru: { title: "Магазин.", cart: "Ваша корзина.", btn: "Купить", names: ["iPhone", "MacBook", "AirPods"], descs: ["Pro камера. Pro дисплей.", "Чип M3 для дикой скорости.", "Магия, какой вы не слышали."] },
+  kz: { title: "Дүкен.", cart: "Себетіңіз.", btn: "Сатып алу", names: ["iPhone", "MacBook", "AirPods"], descs: ["Pro камера. Pro дисплей.", "M3 чипімен өте жылдам.", "Сіз естімеген сиқырлы дыбыс."] }
+};
+
+document.getElementById('languageSwitcher').addEventListener('click', (e) => {
+  const lang = e.target.dataset.lang;
+  if (!lang) return;
+
+  const t = translations[lang];
+  document.getElementById('title').textContent = t.title;
+  document.getElementById('cartTitle').textContent = t.cart;
+  document.querySelectorAll('.product-name').forEach((el, i) => el.textContent = t.names[i]);
+  document.querySelectorAll('.product-desc').forEach((el, i) => el.textContent = t.descs[i]);
+  document.querySelectorAll('.addBtn').forEach((btn, i) => {
+      btn.textContent = t.btn;
+      btn.dataset.name = t.names[i];
+  });
+});
+</script>
+
+</body>
+</html>
